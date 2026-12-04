@@ -61,6 +61,13 @@ export const createProduct = async (req, res) => {
 export const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
+
+    if (!req.body || Object.keys(req.body).length === 0) {
+      return res.status(400).json({
+        message: "Debes enviar al menos un campo para actualizar el producto",
+      });
+    }
+
     const updated = await updateProductService(id, req.body);
 
     if (!updated) {
